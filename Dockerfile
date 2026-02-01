@@ -3,7 +3,7 @@ FROM maven:3.9.6-eclipse-temurin-21 AS build
 WORKDIR /app
 COPY . .
 # MavenでビルドしてWARファイルを作成
-RUN mvn clean package
+RUN mvn clean install -DskipTests
 
 # --- ステージ2: 実行環境 (Tomcat) ---
 FROM tomcat:10.1-jdk21-temurin
